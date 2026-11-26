@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Audit Automation & Communication Tool for Balance Confirmations">
+    <title>Balance Confirmation Tool</title>
+
+    <!-- Google Fonts — Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/design-tokens.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/table.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/modals.css">
+    <link rel="stylesheet" href="css/toasts.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/configuration.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+    <!-- ═══════════════════════════════════════════════════════
+         MAIN LAYOUT (CSS Grid: sidebar + content)
+         ═══════════════════════════════════════════════════════ -->
+    <div class="app-layout" id="app-layout">
+
+        <!-- ── SIDEBAR ──────────────────────────────────── -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-icon" id="logo-icon">
+                        <i data-lucide="shield-check" class="logo-icon-default"></i>
+                        <i data-lucide="panel-left-open" class="logo-icon-expand"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">BalanceConf</span>
+                        <span class="logo-subtitle">Audit Tool</span>
+                    </div>
+                </div>
+                <button class="sidebar-toggle-btn" id="sidebar-toggle" title="Collapse sidebar">
+                    <i data-lucide="panel-left-close"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-label">Main</span>
+                    <ul class="nav-list">
+                        <li>
+                            <a href="#/dashboard" class="nav-item active" data-page="dashboard">
+                                <i data-lucide="layout-dashboard"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#/batches" class="nav-item" data-page="batches">
+                                <i data-lucide="layers"></i>
+                                <span>Batches</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#/vendors" class="nav-item" data-page="vendors">
+                                <i data-lucide="users"></i>
+                                <span>Vendor Master</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-label">Tools</span>
+                    <ul class="nav-list">
+                        <li>
+                            <a href="#/evidence" class="nav-item" data-page="evidence">
+                                <i data-lucide="folder-archive"></i>
+                                <span>Evidence Vault</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#/activity" class="nav-item" data-page="activity">
+                                <i data-lucide="scroll-text"></i>
+                                <span>Activity Log</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-label">System</span>
+                    <ul class="nav-list">
+                        <li>
+                            <a href="#/configuration" class="nav-item" data-page="configuration">
+                                <i data-lucide="sliders-horizontal"></i>
+                                <span>Configuration</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#/settings" class="nav-item" data-page="settings">
+                                <i data-lucide="settings"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Sidebar Footer: Listener Status & Account Widget -->
+            <div class="sidebar-footer">
+                <div class="listener-status" id="listener-status">
+                    <span class="listener-dot offline"></span>
+                    <span class="listener-label">Listener Offline</span>
+                </div>
+                <!-- Account widget is injected here by App._renderAccountWidget() -->
+                <div id="sidebar-account-slot"></div>
+                <div class="sidebar-version">v1.0.0</div>
+            </div>
+        </aside>
+
+        <!-- ── MAIN CONTENT ─────────────────────────────── -->
+        <main class="main-content" id="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar" id="top-bar">
+                <div class="top-bar-left">
+                    <h1 class="page-title" id="page-title">Dashboard</h1>
+                    <!-- Page-specific subtitle injected by each page renderer -->
+                    <p class="page-subtitle" id="page-subtitle"></p>
+                </div>
+                <!-- Top Bar Right Action Slot (for page-specific buttons) -->
+                <div class="top-bar-right" id="top-bar-actions"></div>
+            </header>
+
+
+            <!-- Page Content (dynamically rendered) -->
+            <div class="page-content" id="page-content">
+                <!-- Content injected by router -->
+                <div class="loading-state" id="loading-state">
+                    <div class="spinner"></div>
+                    <p>Loading...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ── MODAL CONTAINER ──────────────────────────────── -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="modal">
+            <div class="modal-header" id="modal-header">
+                <h2 class="modal-title" id="modal-title">Modal</h2>
+                <button class="btn-icon modal-close" id="modal-close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <!-- ── TOAST CONTAINER ──────────────────────────────── -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ── SCRIPTS ──────────────────────────────────────── -->
+    <script src="js/api.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/pages/dashboard.js"></script>
+    <script src="js/pages/batches.js"></script>
+    <script src="js/pages/vendors.js"></script>
+    <script src="js/pages/evidence.js"></script>
+    <script src="js/pages/activity.js"></script>
+    <script src="js/pages/configuration.js"></script>
+    <script src="js/pages/settings.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

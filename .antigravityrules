@@ -1,0 +1,25 @@
+# Antigravity Terminal Execution Rules for Finance & Tech Tools
+
+## Windows Terminal Synchronization
+- **Force Termination:** Always prefix terminal tasks with `cmd /c` to ensure the process sends a proper exit signal. 
+  - *Correct:* `cmd /c python _cleanup.py`
+  - *Incorrect:* `python _cleanup.py`
+
+## Python One-Liner Execution
+- **Unbuffered Output:** When executing `python -c` commands (especially for SQLite checks), always use the `-u` flag to force immediate output.
+  - *Example:* `cmd /c python -u -c "import sqlite3; ..."`
+- **Explicit Exit:** Always append `; exit()` or `; conn.close()` to the end of Python one-liners to ensure the interpreter releases the terminal handle immediately.
+
+## Script & Patch Handling
+- **Success Signaling:** For scripts like `_patch_js.py` or `_cleanup.py`, always append `&& echo TASK_COMPLETE` to the command. This gives the agent a clear string to identify that the task is finished.
+  - *Example:* `cmd /c python _patch_js.py && echo TASK_COMPLETE`
+
+## Agent Feedback Loop
+- **No-Wait Policy:** If a command generates output (like a list of table columns), do not wait for additional input. Read the buffer and return to the chat immediately.
+- **Path Handling:** Always use raw strings (`r'...'`) or forward slashes for database paths to prevent Windows escape character errors from hanging the execution.
+
+## Drive & Path Handling
+- **Cross-Drive Navigation:** When changing directories to the D: drive, always use the `/d` flag. 
+  - *Correct:* `cd /d d:\Production\Balance_Confirmation_Tool`
+  - *Incorrect:* `cd d:\Production\Balance_Confirmation_Tool`
+- **Absolute Paths:** For all Python SQLite commands, always use absolute paths with the drive letter included (e.g., `d:/Production/...`) to avoid "File Not Found" hangs.

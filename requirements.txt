@@ -1,0 +1,20 @@
+# Web Framework
+Flask==3.1.0
+flask-cors==5.0.0
+waitress==3.0.2
+
+# Excel Processing
+openpyxl==3.1.5
+
+# PDF Generation & Processing
+reportlab==4.2.5
+PyPDF2==3.0.1
+
+# Encryption
+cryptography==42.0.8
+
+# Scheduling
+APScheduler==3.10.4
+
+# Utility
+python-dateutil==2.9.0
